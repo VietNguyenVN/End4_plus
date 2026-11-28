@@ -27,6 +27,8 @@ Shell	XF86MonBrightnessDown	shell	brightness down	Brightness Down	lr
 Apps	SUPER + Return	exec	[float; size 1300 800; center] kitty fish -c 'fastfetch; exec fish'	Terminal with Fastfetch		
 Apps	CTRL + ALT + T	exec	{terminal}	Terminal (alternate)	h	
 Apps	SUPER + E	shell	fil3s	Fil3s		
+Apps	SUPER + B	shell	imag3s	Imag3s		
+Apps	SUPER + N	shell	vid3os	Vid3os		
 Apps	SUPER + C	exec	kitty codex	Codex		
 Apps	SUPER + X	exec	kitty nvim	Neovim		
 Apps	CTRL + SUPER + V	exec	{volumeMixer}	Volume mixer		
@@ -64,26 +66,13 @@ Media & Volume	SUPER + SHIFT + ALT + mouse:276	exec	playerctl next || playerctl 
 Windows	SUPER + mouse:272	drag		Move window	m	
 Windows	SUPER + mouse:273	resize		Resize window	m	
 Windows	SUPER + mouse:274	drag		Move window (middle click)	mh	
-Windows	SUPER + Left	focus_dir	l	Focus left	d	
-Windows	SUPER + Right	focus_dir	r	Focus right	d	
-Windows	SUPER + Up	focus_dir	u	Focus up	d	
-Windows	SUPER + Down	focus_dir	d	Focus down	d	
-Windows	SUPER + BracketLeft	focus_dir	l	Focus left (bracket)	hd	
-Windows	SUPER + BracketRight	focus_dir	r	Focus right (bracket)	hd	
-Windows	SUPER + SHIFT + Left	move_dir	l	Move window left	d	
-Windows	SUPER + SHIFT + Right	move_dir	r	Move window right	d	
-Windows	SUPER + SHIFT + Up	move_dir	u	Move window up	d	
-Windows	SUPER + SHIFT + Down	move_dir	d	Move window down	d	
 Windows	SUPER + Q	close		Close		
 Windows	SUPER + SHIFT + ALT + Q	exec	hyprctl kill	Forcefully zap a window		
 Windows	ALT + F4	exec	notify-send "Wrong close keybind" "Use Super+Q" -a Hyprland	Wrong close keybind notice	nh	
 Apps	SUPER + T	exec	{terminal}	Terminal		
 Windows	SUPER + F	fullscreen	fullscreen	Fullscreen		
 Windows	SUPER + ALT + F	fullscreen_state	0 3	Fullscreen spoof		
-Windows	SUPER + Semicolon	layout	splitratio -0.1	Decrease split ratio	rd	
-Windows	SUPER + Apostrophe	layout	splitratio +0.1	Increase split ratio	rd	
 Windows	SUPER + SHIFT + #	movews	#	Send to workspace (follow)		num
-Windows	SUPER + ALT + #	movews_silent	#	Send to workspace (stay)	d	pad
 Windows	SUPER + ALT + Page_Down	movews_plain	+1	Send to next workspace	h	
 Windows	SUPER + ALT + Page_Up	movews_plain	-1	Send to previous workspace	h	
 Windows	SUPER + SHIFT + Page_Down	movews_plain	r+1	Send to next workspace (relative)	h	
@@ -129,3 +118,68 @@ Misc	SUPER + SHIFT + U	exec	kitty fish --no-config "$HOME/.config/hypr/custom/to
 Misc	SUPER + Y	exec	kitty ~/.config/hypr/custom/tools/archstatusprint.sh	Arch service status		
 Misc	SUPER + SHIFT + Y	exec	kitty sh -c 'topgrade && cachy-update'	Update system		
 Windows	SUPER + D	fullscreen	maximized	Maximize		
+
+# Personal shortcuts managed by end4pC.
+Windows	SUPER + ALT + H	lua	require("custom.actions.desktop").toggle	Show desktop	h	
+Shell	CTRL + SUPER + ALT + T	exec	python3 "${XDG_CONFIG_HOME:-$HOME/.config}/hypr/custom/scripts/shuffle-wallpaper.py"	Random wallpaper		
+Apps	SUPER + W	lua	require("custom.actions.apps").focus_or_launch_firefox(false)	Browser		
+Apps	SUPER + SHIFT + W	lua	require("custom.actions.apps").focus_or_launch_firefox(true)	Browser (private)	h	
+Apps	SUPER + SHIFT + O	lua	require("custom.actions.apps").focus_or_launch({obsidian = true, ["md.obsidian.obsidian"] = true}, "obsidian")	Obsidian		
+Apps	SUPER + O	lua	require("custom.actions.apps").toggle_special_app({workspace = "special:vesktop", monitor = "HDMI-A-1", command = "vesktop", class = "vesktop"})	Vesktop		
+Apps	SUPER + A	lua	require("custom.actions.apps").toggle_special_app({workspace = "special:spotify", monitor = "HDMI-A-1", command = "spotify-launcher", class = "spotify"})	Spotify		
+Apps	SUPER + ALT + M	lua	require("custom.actions.apps").toggle_special_app({workspace = "special:play3r", monitor = "HDMI-A-1", command = "$HOME/.config/end4pC/build/end4pC-play3r", class = "end4pC-play3r"})	Play3r		
+Apps	SUPER + Backslash	lua	require("custom.actions.apps").toggle_fcitx5	Toggle fcitx5		
+Workspaces	SUPER + SHIFT + mouse_up	workspace	r-1	Focus previous workspace (scroll)	h	
+Workspaces	SUPER + SHIFT + mouse_down	workspace	r+1	Focus next workspace (scroll)	h	
+Windows	SUPER + ALT + #	lua	require("custom.actions.keybinds").send_to_workspace(#)	Send to workspace (stay)		num
+Windows	SUPER + ALT + #	lua	require("custom.actions.keybinds").send_to_workspace(#)	Send to workspace (stay) (keypad)	h	pad
+Workspaces	SUPER + Tab	lua	require("custom.actions.keybinds").toggle_monitor_focus	Toggle monitor focus		
+Misc	SUPER + Z	lua	require("custom.actions.keybinds").toggle_visual_effects	Toggle visual effects		
+Windows	SUPER + P	lua	hl.dsp.window.pin()	Pin window		
+Windows	SUPER + ALT + Space	lua	require("custom.actions.floating").cycle_active	Cycle floating mode	h	
+Misc	SUPER + ALT + Equal	lua	function() require("custom.actions.display").adjust_gaps_out(5) end	Increase gaps_out		
+Misc	SUPER + ALT + Minus	lua	function() require("custom.actions.display").adjust_gaps_out(-5) end	Decrease gaps_out		
+Misc	SUPER + CTRL + Equal	lua	function() require("custom.actions.display").adjust_gaps_in(1) end	Increase gaps_in		
+Misc	SUPER + CTRL + Minus	lua	function() require("custom.actions.display").adjust_gaps_in(-1) end	Decrease gaps_in		
+Layouts	SUPER + SHIFT + F23	lua	function() require("custom.actions.layout").cycle({"scrolling", "lua:zscroll"}) end	Cycle scrolling / lua:zscroll		
+Layouts	CTRL + SUPER + SHIFT + F23	lua	function() require("custom.actions.layout").cycle({"dwindle", "master"}) end	Cycle dwindle / master		
+Layouts	ALT + SUPER + SHIFT + F23	lua	function() require("custom.actions.layout").cycle({"monocle"}) end	Switch to monocle		
+Layouts	CTRL + SUPER + Z	lua	function() require("custom.actions.layout").cycle({"scrolling", "lua:zscroll", "monocle"}) end	Cycle scrolling / lua:zscroll / monocle		
+Layouts	CTRL + SUPER + SHIFT + Z	lua	function() require("custom.actions.layout").cycle({"dwindle", "master"}) end	Cycle dwindle / master		
+Layouts	SUPER + J	lua	require("custom.actions.keybinds").layout_actions({{"dwindle", "togglesplit"}, {"master", "swapwithmaster"}})	dwindle: togglesplit / master: swapwithmaster	h	
+Layouts	SUPER + Semicolon	lua	require("custom.actions.keybinds").layout_actions({{"dwindle", "splitratio -0.1"}, {"master", "mfact -0.05"}, {"scrolling", "colresize +0.1"}, {"lua:zscroll", "capacity -1"}})	dwindle: splitratio -0.1 / master: mfact -0.05 / scrolling: colresize +0.1 / zscroll: capacity -1	h	
+Layouts	SUPER + Apostrophe	lua	require("custom.actions.keybinds").layout_actions({{"dwindle", "splitratio +0.1"}, {"master", "mfact +0.05"}, {"scrolling", "colresize -0.1"}, {"lua:zscroll", "capacity +1"}})	dwindle: splitratio +0.1 / master: mfact +0.05 / scrolling: colresize -0.1 / zscroll: capacity +1	h	
+Layouts	SUPER + SHIFT + J	lua	require("custom.actions.layout").bind("master", "addmaster")	master: addmaster	h	
+Layouts	SUPER + SHIFT + K	lua	require("custom.actions.layout").bind("master", "removemaster")	master: removemaster	h	
+Layouts	SUPER + Comma	lua	require("custom.actions.keybinds").layout_actions({{"master", "cyclenext noloop"}, {"scrolling", "focus d"}, {"lua:zscroll", "focus d"}})	master: cyclenext noloop / scrolling: focus d / zscroll: focus d	h	
+Layouts	SUPER + Period	lua	require("custom.actions.keybinds").layout_actions({{"master", "cycleprev noloop"}, {"scrolling", "focus u"}, {"lua:zscroll", "focus u"}})	master: cycleprev noloop / scrolling: focus u / zscroll: focus u	h	
+Layouts	SUPER + SHIFT + Comma	lua	require("custom.actions.keybinds").layout_actions({{"master", "swapprev noloop"}, {"scrolling", "consume_or_expel next"}, {"lua:zscroll", "swap next"}})	master: swapprev noloop / scrolling: consume_or_expel next / zscroll: swap next	h	
+Layouts	SUPER + SHIFT + Period	lua	require("custom.actions.keybinds").layout_actions({{"master", "swapnext noloop"}, {"scrolling", "consume_or_expel prev"}, {"lua:zscroll", "swap prev"}})	master: swapnext noloop / scrolling: consume_or_expel prev / zscroll: swap prev	h	
+Layouts	SUPER + ALT + Comma	lua	require("custom.actions.keybinds").layout_actions({{"master", "rollprev"}, {"scrolling", "swapcol r"}, {"lua:zscroll", "swaprow d"}})	master: rollprev / scrolling: swapcol r / zscroll: swaprow d	h	
+Layouts	SUPER + ALT + Period	lua	require("custom.actions.keybinds").layout_actions({{"master", "rollnext"}, {"scrolling", "swapcol l"}, {"lua:zscroll", "swaprow u"}})	master: rollnext / scrolling: swapcol l / zscroll: swaprow u	h	
+Layouts	SUPER + Space	lua	require("custom.actions.layout").bind("master", "orientationcycle")	master: orientationcycle	h	
+Layouts	SUPER + mouse_up	lua	require("custom.actions.keybinds").layout_actions({{"scrolling", "focus u"}, {"lua:zscroll", "focus u"}})	scrolling: focus u / zscroll: focus u	h	
+Layouts	SUPER + mouse_down	lua	require("custom.actions.keybinds").layout_actions({{"scrolling", "focus d"}, {"lua:zscroll", "focus d"}})	scrolling: focus d / zscroll: focus d	h	
+Layouts	SUPER + ALT + mouse_up	lua	require("custom.actions.keybinds").layout_actions({{"scrolling", "swapcol l"}, {"lua:zscroll", "swap u"}})	scrolling: swapcol l / zscroll: swap u	h	
+Layouts	SUPER + ALT + mouse_down	lua	require("custom.actions.keybinds").layout_actions({{"scrolling", "swapcol r"}, {"lua:zscroll", "swap d"}})	scrolling: swapcol r / zscroll: swap d	h	
+Layouts	CTRL + SUPER + mouse_up	lua	require("custom.actions.layout").bind("scrolling", "colresize -0.1")	scrolling: colresize -0.1	h	
+Layouts	CTRL + SUPER + mouse_down	lua	require("custom.actions.layout").bind("scrolling", "colresize +0.1")	scrolling: colresize +0.1	h	
+Layouts	SUPER + SHIFT + Semicolon	lua	function() require("custom.actions.scrolling").resize(-50) end	Resize column (-50 px)	h	
+Layouts	SUPER + SHIFT + Apostrophe	lua	function() require("custom.actions.scrolling").resize(50) end	Resize column (+50 px)	h	
+Windows	SUPER + Left	lua	require("custom.layouts.zscroll").direction("focus", "l")	Focus left	h	
+Windows	SUPER + SHIFT + Left	lua	require("custom.layouts.zscroll").direction("swap", "l")	Move window left	h	
+Windows	SUPER + Right	lua	require("custom.layouts.zscroll").direction("focus", "r")	Focus right	h	
+Windows	SUPER + SHIFT + Right	lua	require("custom.layouts.zscroll").direction("swap", "r")	Move window right	h	
+Windows	SUPER + Up	lua	require("custom.layouts.zscroll").direction("focus", "u")	Focus up	h	
+Windows	SUPER + SHIFT + Up	lua	require("custom.layouts.zscroll").direction("swap", "u")	Move window up	h	
+Windows	SUPER + Down	lua	require("custom.layouts.zscroll").direction("focus", "d")	Focus down	h	
+Windows	SUPER + SHIFT + Down	lua	require("custom.layouts.zscroll").direction("swap", "d")	Move window down	h	
+Windows	SUPER + SHIFT + BracketLeft	lua	require("custom.layouts.zscroll").direction("swap", "l")	Move window bracketleft	h	
+Windows	SUPER + SHIFT + BracketRight	lua	require("custom.layouts.zscroll").direction("swap", "r")	Move window bracketright	h	
+Layouts	SUPER + BracketLeft	lua	require("custom.layouts.zscroll").resize_focused("-0.05", "l")	Resize zscroll row (-0.05), or focus left	rh	
+Layouts	SUPER + BracketRight	lua	require("custom.layouts.zscroll").resize_focused("+0.05", "r")	Resize zscroll row (+0.05), or focus right	rh	
+Apps	SUPER + ALT + Backslash	exec	kitty --class neo neo -m "Those who worship the terminal never fear the system. They are the system." --defaultbg --speed=12 --density=10 --lingerms=1,1 --rippct=0	Fullscreen neo	h	
+Apps	SUPER + SHIFT + Backslash	exec	kitty --class unimatrix unimatrix	Fullscreen unimatrix	h	
+Apps	CTRL + SUPER + Backslash	exec	kitty --class vis vis	Fullscreen vis	h	
+Apps	SUPER + ALT + Return	exec	kitty --class fetch fetch	Fullscreen fetch	h	
+Layouts	SUPER + Backspace	lua	require("custom.actions.keybinds").toggle_scrolling_overview	Toggle scrolling overview		

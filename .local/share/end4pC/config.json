@@ -82,6 +82,8 @@
   "groupColor": "surface_container_high",
   "groupFree": "island",
   "islandView": "media",
+  "specialWorkspaceIndicator": "focus",
+  "specialWorkspacePlacement": "after",
   "workspaceStyle": "bar",
   "colorScheme": "scheme-neutral",
   "colorMode": "dark",
@@ -187,9 +189,9 @@
     "right": ["drives", "privacy", "divider", "systray", "divider", "aiusage", "divider", "visualizer", "divider", "notifications", "divider", "weather", "divider", "clock"]
   },
   "sideLayout": {
-    "left": ["divider", "avatar", "notifications", "docktopanel", "divider", "workspaces", "drives"],
-    "center": ["visualizer", "media", "resources", "activewindow", "visualizer"],
-    "right": ["privacy", "systray", "divider", "aiusage", "divider", "weather", "clock", "divider"]
+    "left": ["avatar", "notifications", "docktopanel", "divider", "workspaces", "drives"],
+    "center": ["media", "resources", "activewindow", "visualizer"],
+    "right": ["privacy", "systray", "divider", "aiusage", "divider", "weather", "clock"]
   },
   "avatarPath": "/home/vietnguyenx/Pictures/Wallpapers/",
   "displayName": "",
@@ -230,7 +232,7 @@
   "peripheralCritical": 5,
   "uiBackground": "oled",
   "dock": 0,
-  "dockPinned": "kitty,org.kde.dolphin,firefox,Spotify,vesktop",
+  "dockPinned": "kitty,org.kde.dolphin,firefox,spotify-launcher,vesktop",
   "dockIconSize": 28,
   "dockMagnify": 0,
   "dockMagnification": 140,

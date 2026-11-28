@@ -65,6 +65,8 @@
   "groupColor": "surface_container_high",
   "groupFree": "island",
   "islandView": "media",
+  "specialWorkspaceIndicator": "focus",
+  "specialWorkspacePlacement": "after",
   "workspaceStyle": "bar",
   "colorScheme": "scheme-neutral",
   "colorMode": "dark",
@@ -170,7 +172,6 @@
   },
   "sideLayout": {
     "left": [
-      "divider",
       "avatar",
       "notifications",
       "docktopanel",
@@ -179,7 +180,6 @@
       "drives"
     ],
     "center": [
-      "visualizer",
       "media",
       "resources",
       "activewindow",
@@ -192,8 +192,7 @@
       "aiusage",
       "divider",
       "weather",
-      "clock",
-      "divider"
+      "clock"
     ]
   },
   "displayName": "",
@@ -339,6 +338,6 @@
     "description": "",
     "wallpaper": "/home/vietnguyenx/Pictures/Wallpapers/0279.jpg",
     "video": "",
-    "saved": 1795839997
+    "saved": 1795882979
   }
 }
