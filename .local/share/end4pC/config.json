@@ -81,7 +81,7 @@
   "groupSpacing": 2,
   "groupColor": "surface_container_high",
   "groupFree": "island",
-  "islandView": "clock",
+  "islandView": "media",
   "specialWorkspaceIndicator": "focus",
   "specialWorkspacePlacement": "after",
   "workspaceStyle": "bar",
