@@ -7,7 +7,7 @@
   "fakeRounding": 0,
   "lockPlayer": 1,
   "lockScreens": "DP-2",
-  "lockVideo": 0,
+  "lockVideo": 1,
   "videoPauseFullscreen": 1,
   "videoPauseBattery": 1,
   "barFollowsFrame": 0,
@@ -75,6 +75,8 @@
   "selectorFolders": "sidebar",
   "wallpaperTransition": "none",
   "wallpaperTransitionMs": 700,
+  "perMonitorWallpapers": 1,
+  "wallpaperPrimaryMonitor": "DP-2",
   "wallpaperAuto": 0,
   "wallpaperAutoFavs": 0,
   "wallpaperAutoMin": 30,
@@ -90,6 +92,7 @@
   "launcherFiles": 0,
   "notificationPosition": "widget",
   "notificationPanelPosition": "widget",
+  "controlCenterShortcutPosition": "end",
   "clockDate": 0,
   "workspaceApps": 0,
   "batteryPercent": 0,
@@ -114,6 +117,7 @@
   "dividerStyle": "line",
   "dividerLooks": "0:space:-,1:space:-,2:space:4,3:space:4,4:space:4,5:space:4,6:space:4,7:space:4,8:space:4,9:space:4,10:space:4",
   "groupLooks": "",
+  "aiCodexResets": 1,
   "aiCodexPercent": "available",
   "aiCodexWindow": "5h",
   "clockStyle": "digital",
@@ -154,6 +158,7 @@
     ],
     "center": [],
     "right": [
+      "volume",
       "drives",
       "privacy",
       "divider",
@@ -241,7 +246,8 @@
   "dockBorderColor": "outline_variant",
   "dockPosition": "bottom",
   "dockScreen": "HDMI-A-1",
-  "osdPosition": "left",
+  "osdPosition": "top",
+  "volumeOsdPosition": "default",
   "osdTimeout": 2000,
   "iconStyle": "broken",
   "_widgets": {
@@ -263,8 +269,8 @@
         212
       ],
       "pos": [
-        1390,
-        192
+        1492,
+        229
       ]
     },
     "player": {
@@ -274,8 +280,8 @@
         340
       ],
       "pos": [
-        65,
-        570
+        695,
+        352
       ]
     },
     "resources": {
@@ -297,7 +303,7 @@
       ],
       "pos": [
         1494,
-        469
+        496
       ]
     },
     "clock": {
@@ -338,6 +344,6 @@
     "description": "",
     "wallpaper": "/home/vietnguyenx/Pictures/Wallpapers/0279.jpg",
     "video": "",
-    "saved": 1795882979
+    "saved": 1795983393
   }
 }

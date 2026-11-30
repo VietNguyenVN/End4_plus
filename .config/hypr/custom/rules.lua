@@ -33,11 +33,6 @@ local window_rules = {
 		workspace = "special:spotify",
 		tag = "zscroll-full",
 	},
-	{
-		match = { class = "^end4pC-play3r$" },
-		workspace = "special:play3r",
-		tag = "zscroll-full",
-	},
 }
 
 for _, rule in ipairs(window_rules) do

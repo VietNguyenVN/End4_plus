@@ -1,9 +1,7 @@
-# end4pC keybinds. One bind per line, fields separated by a tab:
+# end4pC keybinds (edited in Tools > Keybinds). One bind per line, fields separated by a tab:
 #   category  keys  action  argument  name  flags  repeat
-# action: exec shell close float fullscreen fullscreen_state focus_dir move_dir workspace movews movews_silent movews_plain special movespecial drag resize layout lua
-# flags: l works when locked, r repeats when held, e on key release, m mouse bind, n keeps the key for the app, h alternate (hidden by default), d disabled
-# repeat: num / pad run the line for the number row / the keypad (the # in keys and argument is the digit 1..10)
-# Edit these in Tools > Keybinds. Your own copy lives in ~/.config/hypr/keybinds.tsv (delete it to go back to this one).
+# flags: l works when locked, r repeats when held, e on key release, m mouse bind, n keeps the key for the app, h alternate, d disabled
+# Delete this file to go back to the binds that ship with end4pC.
 Shell	CTRL + SUPER + T	shell	selector toggle	Wallpaper Selector		
 Shell	SUPER + Super_L	shell	launcher toggle	Launcher	e	
 Shell	SUPER + V	shell	launcher clipboard	Clipboard history		
@@ -27,8 +25,8 @@ Shell	XF86MonBrightnessDown	shell	brightness down	Brightness Down	lr
 Apps	SUPER + Return	exec	[float; size 1300 800; center] kitty fish -c 'fastfetch; exec fish'	Terminal with Fastfetch		
 Apps	CTRL + ALT + T	exec	{terminal}	Terminal (alternate)	h	
 Apps	SUPER + E	shell	fil3s	Fil3s		
-Apps	SUPER + B	shell	imag3s	Imag3s		
-Apps	SUPER + N	shell	vid3os	Vid3os		
+Apps	SUPER + ALT + B	shell	imag3s	Imag3s		
+Apps	SUPER + ALT + N	shell	vid3os	Vid3os		
 Apps	SUPER + C	exec	kitty codex	Codex		
 Apps	SUPER + X	exec	kitty nvim	Neovim		
 Apps	CTRL + SUPER + V	exec	{volumeMixer}	Volume mixer		
@@ -45,15 +43,15 @@ Screenshots & Tools	CTRL + Print	exec	mkdir -p $(xdg-user-dir PICTURES)/Screensh
 Screenshots & Tools	SUPER + SHIFT + X	exec	pidof slurp || grim -g "$(slurp $SLURP_ARGS)" "/tmp/ocr_image.png" && tesseract "/tmp/ocr_image.png" stdout -l $(tesseract --list-langs | awk 'NR>1{print $1}' | tr '\\\\n' '+' | sed 's/\\\\+$/\\\\n/') | wl-copy && rm "/tmp/ocr_image.png"	Character recognition (OCR)		
 Screenshots & Tools	SUPER + SHIFT + C	exec	hyprpicker -a	Pick color		
 Screenshots & Tools	SUPER + SHIFT + ALT + mouse:273	exec	$HOME/.config/hypr/hyprland/scripts/ai/primary-buffer-query.sh	Generate AI summary for selected text		
-Media & Volume	XF86AudioRaiseVolume	exec	wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%+ -l 1.5	Volume up	lr	
-Media & Volume	XF86AudioLowerVolume	exec	wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%-	Volume down	lr	
+Media & Volume	XF86AudioRaiseVolume	shell	volume up	Volume up	lr	
+Media & Volume	XF86AudioLowerVolume	shell	volume down	Volume down	lr	
 Media & Volume	XF86AudioMute	exec	wpctl set-mute @DEFAULT_SINK@ toggle	Toggle mute	l	
 Media & Volume	SUPER + SHIFT + M	exec	wpctl set-mute @DEFAULT_SINK@ toggle	Toggle mute	l	
 Media & Volume	SUPER + ALT + M	exec	wpctl set-mute @DEFAULT_SOURCE@ toggle	Toggle mic	ld	
 Media & Volume	XF86AudioMicMute	exec	wpctl set-mute @DEFAULT_SOURCE@ toggle	Toggle mic (key)	lh	
 Media & Volume	ALT + XF86AudioMute	exec	wpctl set-mute @DEFAULT_SOURCE@ toggle	Toggle mic (alternate)	lh	
-Media & Volume	CTRL + SUPER + SHIFT + mouse_up	exec	wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%+ -l 1.5	Volume up (scroll)		
-Media & Volume	CTRL + SUPER + SHIFT + mouse_down	exec	wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%-	Volume down (scroll)		
+Media & Volume	CTRL + SUPER + SHIFT + mouse_up	shell	volume up	Volume up (scroll)		
+Media & Volume	CTRL + SUPER + SHIFT + mouse_down	shell	volume down	Volume down (scroll)		
 Media & Volume	SUPER + SHIFT + N	exec	playerctl next || playerctl position `bc <<< "100 * $(playerctl metadata mpris:length) / 1000000 / 100"`	Next track	l	
 Media & Volume	SUPER + SHIFT + B	exec	playerctl previous	Previous track	l	
 Media & Volume	SUPER + SHIFT + P	exec	playerctl play-pause	Play/pause media	l	
@@ -101,8 +99,6 @@ Session	SUPER + L	exec	{lock}	Lock Screen	d
 Session	SUPER + CTRL + L	exec	{lock}	Lock Screen (alternate)	h	
 Session	SUPER + SHIFT + L	exec	systemctl suspend || loginctl suspend	Suspend system	l	
 Session	CTRL + SHIFT + ALT + SUPER + Delete	exec	systemctl poweroff || loginctl poweroff	Shutdown	h	
-
-# Personal commands moved from custom/keybinds.lua.
 Session	SUPER + ALT + L	exec	loginctl lock-session	Lock session		
 Shell	CTRL + ALT + Backspace	shell	power toggle	Power Menu (alternate)		
 Windows	SUPER + SHIFT + Q	exec	pid=$(hyprctl activewindow -j | jq -er '.pid | select(type == "number" and . > 1 and . == floor)') && kill -KILL "$pid"	Force quit focused app		
@@ -111,15 +107,12 @@ Apps	SUPER + ALT + C	exec	chatgpt	ChatGPT
 Apps	SUPER + SHIFT + T	exec	[float; size 1300 800; center] kitty	Floating terminal		
 Apps	SUPER + SHIFT + I	exec	okular	Okular		
 Shell	SUPER + ALT + D	shell	dock toggle	Toggle dock		
-Shell	SUPER + ALT + K	shell	clock toggle	Toggle desktop clock		
 Apps	SUPER + ALT + P	exec	papers	Document Viewer		
 Misc	SUPER + U	exec	kitty "$HOME/.config/hypr/custom/tools/printdotscommits.sh"	View end4pC commits		
 Misc	SUPER + SHIFT + U	exec	kitty fish --no-config "$HOME/.config/hypr/custom/tools/update-end4pc.fish"	Update end4pC		
 Misc	SUPER + Y	exec	kitty ~/.config/hypr/custom/tools/archstatusprint.sh	Arch service status		
 Misc	SUPER + SHIFT + Y	exec	kitty sh -c 'topgrade && cachy-update'	Update system		
 Windows	SUPER + D	fullscreen	maximized	Maximize		
-
-# Personal shortcuts managed by end4pC.
 Windows	SUPER + ALT + H	lua	require("custom.actions.desktop").toggle	Show desktop	h	
 Shell	CTRL + SUPER + ALT + T	exec	python3 "${XDG_CONFIG_HOME:-$HOME/.config}/hypr/custom/scripts/shuffle-wallpaper.py"	Random wallpaper		
 Apps	SUPER + W	lua	require("custom.actions.apps").focus_or_launch_firefox(false)	Browser		
@@ -127,7 +120,7 @@ Apps	SUPER + SHIFT + W	lua	require("custom.actions.apps").focus_or_launch_firefo
 Apps	SUPER + SHIFT + O	lua	require("custom.actions.apps").focus_or_launch({obsidian = true, ["md.obsidian.obsidian"] = true}, "obsidian")	Obsidian		
 Apps	SUPER + O	lua	require("custom.actions.apps").toggle_special_app({workspace = "special:vesktop", monitor = "HDMI-A-1", command = "vesktop", class = "vesktop"})	Vesktop		
 Apps	SUPER + A	lua	require("custom.actions.apps").toggle_special_app({workspace = "special:spotify", monitor = "HDMI-A-1", command = "spotify-launcher", class = "spotify"})	Spotify		
-Apps	SUPER + ALT + M	lua	require("custom.actions.apps").toggle_special_app({workspace = "special:play3r", monitor = "HDMI-A-1", command = "$HOME/.config/end4pC/build/end4pC-play3r", class = "end4pC-play3r"})	Play3r		
+Apps	SUPER + ALT + M	shell	play3r	Play3r		
 Apps	SUPER + Backslash	lua	require("custom.actions.apps").toggle_fcitx5	Toggle fcitx5		
 Workspaces	SUPER + SHIFT + mouse_up	workspace	r-1	Focus previous workspace (scroll)	h	
 Workspaces	SUPER + SHIFT + mouse_down	workspace	r+1	Focus next workspace (scroll)	h	
@@ -183,3 +176,7 @@ Apps	SUPER + SHIFT + Backslash	exec	kitty --class unimatrix unimatrix	Fullscreen
 Apps	CTRL + SUPER + Backslash	exec	kitty --class vis vis	Fullscreen vis	h	
 Apps	SUPER + ALT + Return	exec	kitty --class fetch fetch	Fullscreen fetch	h	
 Layouts	SUPER + Backspace	lua	require("custom.actions.keybinds").toggle_scrolling_overview	Toggle scrolling overview		
+Shell	SUPER + B	shell	control toggle	Control center		
+Shell	SUPER + N	shell	panel toggle	Shell action		
+Shell	SUPER + H	shell	clockpanel toggle	Calendar		
+Apps	SUPER + ALT + X	shell	t3xt	T3xt		
