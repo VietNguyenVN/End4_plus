@@ -1,0 +1,5 @@
+flatpak=1
+pacman=1
+aur=1
+aurHelper=paru
+showFeatured=0

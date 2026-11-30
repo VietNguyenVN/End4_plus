@@ -1,0 +1,7 @@
+view=icons
+sort=name
+descending=0
+foldersFirst=1
+hiddenLast=0
+diskPercent=1
+icons=stack

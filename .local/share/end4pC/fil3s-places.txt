@@ -1,0 +1,11 @@
+/home/vietnguyenx
+/home/vietnguyenx/Desktop
+/home/vietnguyenx/Documents
+/home/vietnguyenx/Downloads
+/home/vietnguyenx/Music
+/home/vietnguyenx/Pictures
+/home/vietnguyenx/Videos
+/home/vietnguyenx/.config
+/home/vietnguyenx/.config/end4pC
+/home/vietnguyenx/.config/hypr
+/home/vietnguyenx/Pictures/Screenshots
