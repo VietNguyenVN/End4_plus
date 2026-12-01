@@ -1,25 +1,8 @@
 local window_rules = {
-	-- Float the Hyprland portal's screen-sharing picker.
 	{
-		match = { class = "^hyprland-share-picker$" },
-		float = true,
-	},
-	{
-		match = {
-			class = ".*",
-		},
+		match = { class = ".*" },
 		opacity = "0.89 override 0.89 override",
-	},
-	{
-		match = {
-			class = ".*",
-		},
 		no_blur = false,
-	},
-	-- Keep Document Viewer mostly opaque.
-	{
-		match = { class = "org\\.gnome\\.Papers" },
-		opacity = "0.97 override 0.97 override 1 override",
 	},
 	-- Keep Waydroid opaque and full-width in lua:zscroll.
 	-- Apply after the global opacity and blur rules.
@@ -51,4 +34,15 @@ for _, rule in ipairs(window_rules) do
 	hl.window_rule(rule)
 end
 
-require("custom.actions.display").apply_gaps()
+-- These shell windows draw 36px circular corners into their own surfaces.
+-- Apply the same shape to the compositor blur after the shell's rules load.
+hl.on("config.reloaded", function()
+	hl.window_rule({
+		name = "personal-shell-app-blur",
+		match = { class = "^end4pC-(tools|tasks|settings)$" },
+		no_blur = false,
+		rounding = 36,
+		rounding_power = 2,
+	})
+end)
+

@@ -5,6 +5,14 @@ It includes personalized layout tweaks, keybindings, and various utility scripts
 
 https://github.com/user-attachments/assets/49c4bd63-1e22-40dd-95e0-bc4c3e90a520
 
+## end4pC configurations
+
+- `main` contains the laptop configuration for a single display.
+- [`end4pC-PC`](https://github.com/VietNguyenVN/End4_plus/tree/end4pC-PC) contains the desktop configuration for multiple monitors.
+- [`end4pC-quickshell-archived`](https://github.com/VietNguyenVN/End4_plus/tree/end4pC-quickshell-archived) preserves the previous Quickshell setup.
+
+Install [end4pC](https://github.com/pctrade/end4pC) and its Hyprland dotfiles first. Back up your existing configuration, then copy the files in `.config/` and `.local/share/end4pC/` into the matching directories in your home folder. Check `.config/hypr/monitors.lua` against your display names before reloading Hyprland.
+
 ## Meet zscroll — my own Hyprland layout
 
 **Two windows per row, scrolling vertically.** `zscroll` is my custom Lua layout in this setup. Windows follow a Z order: left to right, then down

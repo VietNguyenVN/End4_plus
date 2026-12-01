@@ -1,0 +1,1 @@
+hl.monitor({ output = "eDP-1", mode = "1920x1200@120.00Hz", position = "auto", scale = 1, transform = 0 })

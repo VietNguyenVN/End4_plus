@@ -1,30 +1,63 @@
 -- App actions return callbacks for key registration.
+local pointer = require("custom.actions.pointer")
+local pending_overlay
+
 local function toggle_special_app(opts)
 	local workspace = opts.workspace
+	local special_name = workspace:gsub("^special:", "")
 	local class_fragment = opts.class:lower()
 
+	local function matches(win)
+		return win.class and win.class:lower():find(class_fragment, 1, true)
+	end
+
+	local function is_visible()
+		local active_special = hl.get_active_special_workspace()
+		return active_special and active_special.name == workspace
+	end
+
+	local function show_and_focus(win)
+		if not win.workspace or win.workspace.name ~= workspace then
+			hl.dispatch(hl.dsp.window.move({ window = win, workspace = workspace, follow = false }))
+		end
+		if not is_visible() then
+			hl.dispatch(hl.dsp.workspace.toggle_special(special_name))
+		end
+		if is_visible() then
+			hl.dispatch(hl.dsp.focus({ window = win }))
+			pointer.center_after_navigation()
+		end
+	end
+
+	hl.on("window.open", function(win)
+		local request = pending_overlay
+		if not request or request.workspace ~= workspace or not matches(win) then return end
+		pending_overlay = nil
+		show_and_focus(win)
+	end)
+
 	return function()
-		local active_ws = hl.get_active_workspace()
-		if active_ws and active_ws.name == workspace then
+		local was_pending = pending_overlay and pending_overlay.workspace == workspace
+		pending_overlay = nil
+		if is_visible() then
+			hl.dispatch(hl.dsp.workspace.toggle_special(special_name))
 			return
 		end
+		if was_pending then return end
 
-		local target
 		for _, win in ipairs(hl.get_windows()) do
-			if win.class and win.class:lower():find(class_fragment, 1, true) then
-				target = win
-				break
+			if matches(win) then
+				show_and_focus(win)
+				return
 			end
 		end
 
-		if not target then
-			hl.exec_cmd(opts.command, { workspace = workspace })
-		elseif not target.workspace or target.workspace.name ~= workspace then
-			hl.dispatch(hl.dsp.focus({ window = target }))
-			hl.dispatch(hl.dsp.window.move({ workspace = workspace }))
-		end
-
-		hl.dispatch(hl.dsp.workspace.toggle_special((workspace:gsub("^special:", ""))))
+		local request = { workspace = workspace }
+		pending_overlay = request
+		hl.timer(function()
+			if pending_overlay == request then pending_overlay = nil end
+		end, { timeout = 15000, type = "oneshot" })
+		hl.exec_cmd(opts.command, { workspace = workspace })
 	end
 end
 
