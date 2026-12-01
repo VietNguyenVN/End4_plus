@@ -7,7 +7,7 @@ https://github.com/user-attachments/assets/49c4bd63-1e22-40dd-95e0-bc4c3e90a520
 
 ## end4pC C++ setup
 
-This branch contains my personal overrides for the [end4pC C++ shell](https://github.com/pctrade/end4pC-cpp-beta).
+This branch contains my personal overrides for the [end4pC C++ shell](https://github.com/pctrade/end4pC).
 
 1. Install end4pC and its Hyprland dotfiles. This branch depends on that base and expects the shell at `~/.config/end4pC`.
 2. Back up your dotfiles, then overlay the files under `.config/` onto `~/.config/`. Keep the other files from the end4pC installer.
