@@ -68,7 +68,7 @@
   "specialWorkspaceIndicator": "focus",
   "specialWorkspacePlacement": "after",
   "workspaceStyle": "bar",
-  "colorScheme": "scheme-neutral",
+  "colorScheme": "scheme-content",
   "colorMode": "dark",
   "wallpaperDir": "~/Pictures/Wallpapers",
   "videoDir": "~/Pictures/Videos",
@@ -76,7 +76,7 @@
   "wallpaperTransition": "none",
   "wallpaperTransitionMs": 700,
   "perMonitorWallpapers": 1,
-  "wallpaperPrimaryMonitor": "DP-2",
+  "wallpaperPrimaryMonitor": "HDMI-A-1",
   "wallpaperAuto": 0,
   "wallpaperAutoFavs": 0,
   "wallpaperAutoMin": 30,
@@ -179,8 +179,8 @@
     "left": [
       "divider",
       "notifications",
-      "divider",
       "docktopanel",
+      "divider",
       "divider",
       "workspaces"
     ],
@@ -213,6 +213,7 @@
   "deskVizColor": "gradient",
   "deskVizSize": 260,
   "deskVizBars": 96,
+  "visualizerFps": 60,
   "customTextFont": "Caveat",
   "customTextFontName": "",
   "customTextColor": "on_surface",
@@ -346,6 +347,6 @@
     "description": "",
     "wallpaper": "/home/vietnguyenx/Pictures/Wallpapers/0279.jpg",
     "video": "",
-    "saved": 1796064764
+    "saved": 1796096572
   }
 }

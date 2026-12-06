@@ -8,4 +8,5 @@
 /home/vietnguyenx/.config
 /home/vietnguyenx/.config/end4pC
 /home/vietnguyenx/.config/hypr
+/home/vietnguyenx/Pictures/Wallpapers
 /home/vietnguyenx/Pictures/Screenshots
