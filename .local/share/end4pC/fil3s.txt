@@ -1,7 +1,8 @@
 view=icons
-sort=name
-descending=0
+sort=created
+descending=1
 foldersFirst=1
 hiddenLast=0
 diskPercent=1
+compactPlaces=0
 icons=stack
