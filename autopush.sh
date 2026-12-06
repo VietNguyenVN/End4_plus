@@ -4,7 +4,8 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel)"
 BRANCH="end4pC-PC"
-STOCK_DOTS="$HOME/.config/end4pC/installer/dots"
+END4PC_DIR="$HOME/.config/end4pC"
+STOCK_DOTS="$END4PC_DIR/installer/dots"
 
 # Keep the personal overlay and settings. The installer supplies the base dotfiles.
 SYNC_PATHS=(
@@ -20,9 +21,41 @@ SYNC_PATHS=(
   ".config/fetch"
   ".config/fish/fish_variables"
   ".config/mimeapps.list"
+  # Local overrides for the checkout's compositor and theme configs.
+  ".config/end4pC/hyprland"
+  ".config/end4pC/niri"
+  ".config/end4pC/sway"
+  ".config/end4pC/matugen"
+  ".config/end4pC/schemes"
+  # Legacy user config paths from before settings moved to the data directory.
+  ".config/end4pC/config.json"
+  ".config/end4pC/autostart.tsv"
+  ".config/end4pC/actions"
+  ".config/end4pC/i18n"
+  ".config/end4pC/presets"
+  ".config/end4pC/themes"
+  # User settings for the shell and bundled apps.
   ".local/share/end4pC/config.json"
   ".local/share/end4pC/autostart.tsv"
-  ".local/share/end4pC/presets/End4pc-cpp.json"
+  ".local/share/end4pC/actions"
+  ".local/share/end4pC/i18n"
+  ".local/share/end4pC/presets"
+  ".local/share/end4pC/themes"
+  ".local/share/end4pC/fil3s-places.txt"
+  ".local/share/end4pC/fil3s-favorites-first"
+  ".local/share/end4pC/fil3s-show-hidden"
+  ".local/share/end4pC/fil3s.txt"
+  ".local/share/end4pC/imag3s.txt"
+  ".local/share/end4pC/play3r.txt"
+  ".local/share/end4pC/softwar3.txt"
+  ".local/share/end4pC/t3xt.txt"
+  ".local/share/end4pC/vid3os.txt"
+  ".local/share/end4pC/tools/freeform.txt"
+  ".local/share/end4pC/tools/translator-state.json"
+  ".local/share/end4pC/tools/units-state.txt"
+  ".local/state/end4pC/equalizer.txt"
+  ".local/state/end4pC/wallpaper.txt"
+  ".local/state/end4pC/wallpapers-by-monitor.txt"
 )
 RSYNC_EXCLUDES=(--exclude='.git' --exclude='*.bak' --exclude='*.old' --exclude='*.tmp' --exclude='*~' --exclude='*.end4pC-backup*')
 
@@ -32,6 +65,10 @@ log() {
 
 is_stock() {
   local rel="$1" source="$2"
+  if [[ "$rel" == .config/end4pC/* ]]; then
+    git -C "$END4PC_DIR" show "HEAD:${rel#.config/end4pC/}" 2>/dev/null | cmp -s -- "$source" -
+    return
+  fi
   [[ "$rel" == .config/* ]] &&
     [[ -f "$STOCK_DOTS/${rel#.config/}" ]] &&
     cmp -s -- "$source" "$STOCK_DOTS/${rel#.config/}"
@@ -132,7 +169,7 @@ main() {
     return 1
   fi
 
-  local sync_paths=() stage_paths=()
+  local sync_paths=() stage_paths=() commit_paths=()
   for rel in "${SYNC_PATHS[@]}"; do
     if [[ -e "$HOME/$rel" ]]; then
       sync_paths+=("$rel")
@@ -155,11 +192,16 @@ main() {
   if (( ${#stage_paths[@]} > 0 )); then
     git add -A -- "${stage_paths[@]}"
   fi
-  if (( ${#stage_paths[@]} == 0 )) || git diff --cached --quiet -- "${stage_paths[@]}"; then
+  for rel in "${stage_paths[@]}"; do
+    if ! git diff --cached --quiet -- "$rel"; then
+      commit_paths+=("$rel")
+    fi
+  done
+  if (( ${#commit_paths[@]} == 0 )); then
     log "No changes to commit."
   else
     commit_msg="${commit_msg:-Sync dotfiles $(date '+%Y-%m-%d %H:%M:%S')}"
-    git commit --only -m "$commit_msg" -- "${stage_paths[@]}"
+    git commit --only -m "$commit_msg" -- "${commit_paths[@]}"
   fi
 
   if git push origin "$BRANCH"; then
