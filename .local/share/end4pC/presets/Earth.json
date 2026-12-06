@@ -3,7 +3,7 @@
   "frame": 0,
   "barOpacity": 75,
   "notchWidth": 85,
-  "islandRounding": 30,
+  "islandRounding": 10,
   "fakeRounding": 0,
   "lockPlayer": 1,
   "lockScreens": "",
@@ -28,10 +28,12 @@
   "networkSpeed": 0,
   "notificationAppIcons": 1,
   "conflictCheck": 1,
+  "overviewBackground": 0,
   "overviewLive": 0,
   "overviewLauncher": 0,
   "switcherStyle": "grid",
   "overviewIcon": "center",
+  "overviewPlacement": "overlay",
   "overviewPosition": "right",
   "mediaHorizontalStyle": "compact",
   "mediaPopupPosition": "widget",
@@ -60,7 +62,8 @@
   "dynamicIsland": 1,
   "islandClick": 0,
   "groupStyle": "free",
-  "lockAnimation": "none",
+  "lockAnimation": "zoom",
+  "lockAnimationPace": "snappy",
   "groupSpacing": 2,
   "groupColor": "surface_container_high",
   "groupFree": "island",
@@ -75,6 +78,7 @@
   "selectorFolders": "sidebar",
   "wallpaperTransition": "fade",
   "wallpaperTransitionMs": 100,
+  "wallpaperGpuTransitions": 1,
   "perMonitorWallpapers": 0,
   "wallpaperPrimaryMonitor": "",
   "wallpaperAuto": 0,
@@ -91,7 +95,7 @@
   "fontWeightTitle": 550,
   "launcherFiles": 0,
   "notificationPosition": "widget",
-  "notificationPanelPosition": "widget",
+  "notificationPanelPosition": "center",
   "controlCenterShortcutPosition": "end",
   "clockDate": 0,
   "workspaceApps": 0,
@@ -101,13 +105,13 @@
   "templateKde": 1,
   "barClock": "minimal",
   "fontFamily": "Google Sans Flex",
-  "widgetStyles": "activewindow=plain,power=m3,tools=plain,network=plain,settings=pill,updates=plain,battery=m3,volume=plain,launcher=plain,quickactions=plain,keyboard=badge,media=plain,visualizer=reflect,notifications=dot,drives=plain,weather=plain,avatar=squircle,aiusage=plain",
+  "widgetStyles": "activewindow=plain,power=m3,tools=plain,network=plain,settings=pill,updates=plain,volume=plain,launcher=plain,quickactions=plain,keyboard=badge,media=plain,visualizer=reflect,notifications=dot,drives=plain,weather=plain,avatar=squircle,aiusage=plain,battery=plain",
   "sideWidgetStyles": "tools=plain,power=plain,launcher=plain,activewindow=plain,weather=plain,keyboard=plain,media=m3,workspaces=bar,network=m3soft,clock=pill,resources=text,notifications=dot,avatar=squircle,aiusage=plain",
   "resCpu": 1,
   "resRam": 1,
-  "resTemp": 1,
-  "resDisk": 1,
-  "resSwap": 1,
+  "resTemp": 0,
+  "resDisk": 0,
+  "resSwap": 0,
   "resValue": 0,
   "resInterval": 3000,
   "resWarnMem": 95,
@@ -145,64 +149,41 @@
   "customImagePath": "/home/vietnguyenx/Pictures/Wallpapers/0246.png",
   "layout": {
     "left": [
-      "avatar",
       "divider",
-      "docktopanel",
-      "divider",
-      "workspaces",
-      "divider",
-      "visualizer",
-      "divider",
-      "resources",
-      "media"
+      "battery"
     ],
     "center": [],
     "right": [
-      "volume",
       "drives",
       "privacy",
       "divider",
-      "systray",
       "divider",
       "aiusage",
       "divider",
       "visualizer",
-      "divider",
-      "notifications",
-      "divider",
-      "weather",
-      "battery",
-      "divider",
-      "clock"
+      "divider"
     ]
   },
   "sideLayout": {
     "left": [
-      "divider",
-      "notifications",
+      "avatar",
       "docktopanel",
-      "divider",
       "divider",
       "workspaces"
     ],
     "center": [
       "media",
-      "volume",
       "resources",
-      "activewindow",
-      "visualizer"
+      "activewindow"
     ],
     "right": [
       "privacy",
       "drives",
       "systray",
-      "divider",
       "aiusage",
-      "divider",
       "weather",
-      "quickactions",
       "battery",
-      "divider"
+      "clock"
     ]
   },
   "displayName": "",
@@ -246,6 +227,7 @@
   "dockMedia": 1,
   "dockLauncher": 0,
   "dockHug": 0,
+  "dockBackground": 1,
   "dockRounding": 20,
   "dockSpacing": 12,
   "dockBorder": 0,
@@ -337,12 +319,12 @@
     "image": {
       "enabled": 0,
       "size": [
-        334,
-        135
+        100,
+        80
       ],
       "pos": [
-        724,
-        68
+        1408,
+        668
       ]
     }
   },
@@ -350,6 +332,6 @@
     "description": "",
     "wallpaper": "/home/vietnguyenx/Pictures/Wallpapers/0192.png",
     "video": "",
-    "saved": 1796078622
+    "saved": 1796403520
   }
 }
