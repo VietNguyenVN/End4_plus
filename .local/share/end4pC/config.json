@@ -1,5 +1,5 @@
 {
-  "workspaces": 5,
+  "workspaces": 4,
   "frame": 0,
   "barOpacity": 75,
   "notchWidth": 85,
@@ -33,6 +33,7 @@
   "recordAudio": 0,
   "recordDesktop": 1,
   "recordFps": 60,
+  "recordEditorCompatible": 0,
   "screenshotDir": "",
   "recordDir": "",
   "notificationTimeout": 4000,
@@ -45,7 +46,8 @@
   "overviewIcon": "center",
   "overviewPlacement": "overlay",
   "overviewPosition": "right",
-  "mediaHorizontalStyle": "compact",
+  "mediaMuteBadge": 1,
+  "mediaHorizontalStyle": "classic",
   "mediaPopupPosition": "widget",
   "mediaClickPopupPosition": "widget",
   "mediaAlways": 1,
@@ -193,7 +195,7 @@
   "prefixKeybind": "<",
   "prefixTranslate": ".",
   "layout": {
-    "left": ["divider", "battery"],
+    "left": ["divider", "battery", "media"],
     "center": [],
     "right": ["drives", "privacy", "divider", "divider", "aiusage", "divider", "visualizer", "divider"]
   },
@@ -242,7 +244,7 @@
   "peripheralCritical": 5,
   "uiBackground": "oled",
   "dock": 0,
-  "dockPinned": "kitty,end4pC-fil3s,zen,obsidian,spotify-launcher,vesktop",
+  "dockPinned": "kitty,end4pC-fil3s,zen",
   "dockIconSize": 28,
   "dockMagnify": 1,
   "dockMagnification": 140,

@@ -35,7 +35,8 @@
   "overviewIcon": "center",
   "overviewPlacement": "overlay",
   "overviewPosition": "right",
-  "mediaHorizontalStyle": "compact",
+  "mediaMuteBadge": 1,
+  "mediaHorizontalStyle": "classic",
   "mediaPopupPosition": "widget",
   "mediaClickPopupPosition": "widget",
   "mediaAlways": 1,
@@ -95,7 +96,7 @@
   "fontWeightTitle": 550,
   "launcherFiles": 0,
   "notificationPosition": "widget",
-  "notificationPanelPosition": "center",
+  "notificationPanelPosition": "widget",
   "controlCenterShortcutPosition": "end",
   "clockDate": 0,
   "workspaceApps": 0,
@@ -106,7 +107,7 @@
   "barClock": "minimal",
   "fontFamily": "Google Sans Flex",
   "widgetStyles": "activewindow=plain,power=m3,tools=plain,network=plain,settings=pill,updates=plain,volume=plain,launcher=plain,quickactions=plain,keyboard=badge,media=plain,visualizer=reflect,notifications=dot,drives=plain,weather=plain,avatar=squircle,aiusage=plain,battery=plain",
-  "sideWidgetStyles": "tools=plain,power=plain,launcher=plain,activewindow=plain,weather=plain,keyboard=plain,media=m3,workspaces=bar,network=m3soft,clock=pill,resources=text,notifications=dot,avatar=squircle,aiusage=plain",
+  "sideWidgetStyles": "tools=plain,power=plain,launcher=plain,weather=plain,keyboard=plain,media=m3,workspaces=bar,network=m3soft,resources=text,notifications=dot,avatar=squircle,aiusage=plain,activewindow=plain,clock=pill",
   "resCpu": 1,
   "resRam": 1,
   "resTemp": 0,
@@ -124,7 +125,7 @@
   "aiCodexResets": 1,
   "aiCodexPercent": "available",
   "aiCodexWindow": "5h",
-  "clockStyle": "daily",
+  "clockStyle": "digital",
   "theme": "",
   "quickActions": "",
   "hiddenToolsTabs": "converter,video,units,autostart,phone",
@@ -150,7 +151,8 @@
   "layout": {
     "left": [
       "divider",
-      "battery"
+      "battery",
+      "media"
     ],
     "center": [],
     "right": [
@@ -167,6 +169,7 @@
   "sideLayout": {
     "left": [
       "avatar",
+      "notifications",
       "docktopanel",
       "divider",
       "workspaces"
@@ -191,7 +194,7 @@
   "widgetsLocked": 1,
   "widgetShadow": 1,
   "widgetGap": 12,
-  "widgetGrid": 40,
+  "widgetGrid": 24,
   "deskVizStyle": "bars",
   "deskVizPos": "right",
   "deskVizColor": "gradient",
@@ -220,19 +223,19 @@
   "uiBackground": "oled",
   "dock": 0,
   "dockIconSize": 28,
-  "dockMagnify": 0,
+  "dockMagnify": 1,
   "dockMagnification": 140,
-  "dockAutoHide": 0,
+  "dockAutoHide": 2,
   "dockPin": 0,
   "dockMedia": 1,
   "dockLauncher": 0,
-  "dockHug": 0,
-  "dockBackground": 1,
+  "dockHug": 1,
+  "dockBackground": 0,
   "dockRounding": 20,
   "dockSpacing": 12,
   "dockBorder": 0,
   "dockBorderColor": "outline_variant",
-  "dockPosition": "bottom",
+  "dockPosition": "right",
   "dockScreen": "",
   "osdPosition": "top",
   "volumeOsdPosition": "default",
@@ -242,23 +245,23 @@
     "todo": {
       "enabled": 0,
       "size": [
-        555,
-        504
+        280,
+        300
       ],
       "pos": [
-        665,
-        147
+        1080,
+        744
       ]
     },
     "weather": {
-      "enabled": 0,
+      "enabled": 1,
       "size": [
         360,
         212
       ],
       "pos": [
-        160,
-        160
+        1028,
+        788
       ]
     },
     "player": {
@@ -268,8 +271,8 @@
         340
       ],
       "pos": [
-        1360,
-        120
+        560,
+        200
       ]
     },
     "resources": {
@@ -295,7 +298,7 @@
       ]
     },
     "clock": {
-      "enabled": 1,
+      "enabled": 0,
       "size": [
         199,
         268
@@ -317,9 +320,9 @@
       ]
     },
     "image": {
-      "enabled": 0,
+      "enabled": 1,
       "size": [
-        100,
+        80,
         80
       ],
       "pos": [
@@ -332,6 +335,6 @@
     "description": "",
     "wallpaper": "/home/vietnguyenx/Pictures/Wallpapers/0192.png",
     "video": "",
-    "saved": 1796403520
+    "saved": 1796721308
   }
 }
