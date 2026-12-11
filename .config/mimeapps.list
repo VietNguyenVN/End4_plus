@@ -15,7 +15,7 @@ x-scheme-handler/https=zen.desktop;
 
 [Default Applications]
 application/json=nvim.desktop;
-application/pdf=okularApplication_pdf.desktop
+application/pdf=end4pC-view3r.desktop
 application/vnd.openxmlformats-officedocument.presentationml.presentation=libreoffice-impress.desktop;
 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet=libreoffice-calc.desktop;
 application/vnd.openxmlformats-officedocument.wordprocessingml.document=libreoffice-writer.desktop;
