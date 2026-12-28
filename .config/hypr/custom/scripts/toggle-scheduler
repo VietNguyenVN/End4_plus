@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+set -u
+exec 9>"$XDG_RUNTIME_DIR/hypr-scheduler.lock"
+flock -n 9 || exit 0
+
+fail() {
+    hyprctl notify 3 3000 0 "CPU scheduler: $1"
+    exit 1
+}
+
+scheduler() {
+    local root=/sys/kernel/sched_ext ops
+    if [[ $(<"$root/state") == disabled ]]; then
+        echo Default
+    elif read -r ops < "$root/root/ops" && [[ $ops == bpfland || $ops == bpfland_* ]]; then
+        echo BPFLand
+    else
+        echo Other
+    fi
+}
+
+case $(scheduler) in
+    Default)
+        target=BPFLand
+        # Explicit default slice avoids the loader adding -m auto.
+        scxctl start -s bpfland --args=--slice-us=1600 || fail "Could not start BPFLand"
+        ;;
+    BPFLand)
+        target=Default
+        scxctl stop || fail "Could not stop BPFLand"
+        ;;
+    *) fail "Another scheduler is active. Left unchanged." ;;
+esac
+
+# The loader can return before kernel attachment or detachment finishes.
+for ((i=0; i<60; i++)); do
+    if [[ $(scheduler) == "$target" ]]; then
+        hyprctl notify 1 3000 0 "Hyprland CPU Scheduler: switched to $target"
+        exit 0
+    fi
+    sleep 0.1
+done
+fail "Could not confirm switch to $target"
