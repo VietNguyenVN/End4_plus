@@ -108,6 +108,7 @@ Apps	SUPER + SHIFT + T	exec	[float; size 1300 800; center] kitty	Floating termin
 Apps	SUPER + SHIFT + I	exec	okular	Okular		
 Shell	SUPER + ALT + D	shell	dock toggle	Toggle dock		
 Misc	SUPER + ALT + P	lua	require("custom.actions.display").toggle_refresh	Toggle laptop refresh rate (60 / 120 Hz)		
+Misc	SUPER + ALT + SHIFT + P	exec	$HOME/.config/hypr/scripts/toggle-scheduler	Toggle CPU scheduler (Default / BPFLand)		
 Misc	SUPER + U	exec	kitty "$HOME/.config/hypr/custom/tools/printdotscommits.sh"	View end4pC commits		
 Misc	SUPER + SHIFT + U	exec	kitty fish --no-config "$HOME/.config/hypr/custom/tools/update-end4pc.fish"	Update end4pC		
 Misc	SUPER + Y	exec	kitty ~/.config/hypr/custom/tools/archstatusprint.sh	Arch service status		
