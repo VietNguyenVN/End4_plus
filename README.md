@@ -3,7 +3,7 @@
 This repository contains my Hyprland configurations for End-4 dotfiles.
 It includes personalized layout tweaks, keybindings, and various utility scripts.
 
-https://github.com/user-attachments/assets/49c4bd63-1e22-40dd-95e0-bc4c3e90a520
+[Watch the end4pC scroll-overview demo](assets/end4pc-overview.mp4)
 
 ## end4pC configurations
 
@@ -19,7 +19,7 @@ Install [end4pC](https://github.com/pctrade/end4pC) and its Hyprland dotfiles fi
 to the next pair. Each window takes half the width and the full height of the
 available work area; focusing another row brings that pair into view.
 
-https://github.com/user-attachments/assets/121a8c6f-5027-4235-b3d1-12acecdeb02b
+[Watch the end4pC zscroll demo](assets/end4pc-zscroll.mp4)
 
 - Navigate between rows with the keyboard or mouse wheel, or click the neighboring
   row peeking through the outer gaps.
