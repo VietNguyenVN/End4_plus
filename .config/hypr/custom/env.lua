@@ -1,3 +1,6 @@
+-- Let GTK Wayland windows use Hyprland's shared blur when they send no blur region.
+hl.env("GDK_WAYLAND_DISABLE", "ext_background_effect_manager_v1")
+
 for _, item in ipairs({
 	{ "QT_IM_MODULE", "fcitx" },
 	{ "XMODIFIERS", "@im=fcitx" },
